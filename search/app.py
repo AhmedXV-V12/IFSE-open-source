@@ -83,7 +83,8 @@ def _match_expr(query: str) -> tuple[str, str, list]:
         star = "*" if i == len(toks) - 1 and len(t) >= 3 else ""
         forms = {f'"{t}"{star}', f'"{textnorm.light_stem(t)}"{star}'}
         groups.append("(" + " OR ".join(sorted(forms)) + ")")
-    return " ".join(groups), " OR ".join(groups), toks
+    # FTS5 takes a bare space as AND only between plain phrases, not between ( ) groups
+    return " AND ".join(groups), " OR ".join(groups), toks
 
 
 _SQL = """
